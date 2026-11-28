@@ -177,7 +177,7 @@ Sparky({
             };
 
             const menuType = detectMenuType(config.BOT_INFO, config.MENU_TYPE);
-            switch (menuType) {
+            switch ('video') {
                 case 'image': {
                     try {
                         return await m.sendFromUrl(botThumb, { caption: style(menu) });
@@ -190,7 +190,7 @@ Sparky({
                         return await client.sendMessage(
                             m.jid,
                             {
-                                video: { url: botThumb },
+                                video: { url: "https://lokixer.onrender.com/file/hrywmlezviqge.mp4" },
                                 caption: style(menu),
                                 gifPlayback: true
                             },
