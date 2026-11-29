@@ -155,6 +155,11 @@ Sparky({
                 comad.forEach(({ Sparky }) => {
                     menu += `┃│• ${Sparky}\n`;
                 });
+        if (cmmd === 'group') {
+          ['antilink', 'antifake', 'antibot'].forEach((extra) => {
+            menu += `│ • ${extra}\n`;
+          });
+        }
                 menu += `┃└─⭓\n`;
                 menu += `╰━━━━>\n`;
             });
