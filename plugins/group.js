@@ -17,9 +17,6 @@ Sparky({
 }) => {
 	args = args || m.quoted;
 	if (!m.isGroup) return await m.reply(lang.NOT_GROUP);
-	if (!m.sudo && !await m.isAdmin(m.sender)) {
-		return await m.reply(lang.NOT_GROUP_ADMIN);
-	}
 	if (!args) return await m.reply(lang.TAG_ALERT);
 	if (!m.botIsAdmin) return await m.reply(lang.NOT_ADMIN);
 	const groupMetadata = await client.groupMetadata(m.jid);
@@ -49,9 +46,6 @@ Sparky({
 	m
 }) => {
 	if (!m.isGroup) return await m.reply(lang.NOT_GROUP);
-	if (!m.sudo && !await m.isAdmin(m.sender)) {
-		return await m.reply(lang.NOT_GROUP_ADMIN);
-	}
 	if (!m.botIsAdmin) return await m.reply(lang.NOT_ADMIN);
 		const {
 			participants
@@ -156,9 +150,6 @@ Sparky({
 	args
 }) => {
 	if (!m.isGroup) return await m.reply(lang.NOT_GROUP);
-	if (!m.sudo && !await m.isAdmin(m.sender)) {
-		return await m.reply(lang.NOT_GROUP_ADMIN);
-	}
 	if (!m.botIsAdmin) return await m.reply(lang.NOT_ADMIN);
 
 	const info = await getGroupTarget(m, args, client);
@@ -191,9 +182,6 @@ Sparky({
 	args
 }) => {
 	if (!m.isGroup) return await m.reply(lang.NOT_GROUP);
-	if (!m.sudo && !await m.isAdmin(m.sender)) {
-		return await m.reply(lang.NOT_GROUP_ADMIN);
-	}
 	if (!m.botIsAdmin) return await m.reply(lang.NOT_ADMIN);
 
 	const info = await getGroupTarget(m, args, client);
@@ -227,9 +215,6 @@ Sparky({
 	args
 }) => {
 	if (!m.isGroup) return await m.reply(lang.NOT_GROUP);
-	if (!m.sudo && !await m.isAdmin(m.sender)) {
-		return await m.reply(lang.NOT_GROUP_ADMIN);
-	}
 	if (!m.botIsAdmin) return await m.reply(lang.NOT_ADMIN);
 
 	const info = await getGroupTarget(m, args, client);
@@ -263,9 +248,6 @@ Sparky({
 	m
 }) => {
 	if (!m.isGroup) return await m.reply(lang.NOT_GROUP);
-	if (!m.sudo && !await m.isAdmin(m.sender)) {
-		return await m.reply(lang.NOT_GROUP_ADMIN);
-	}
 	if (!m.botIsAdmin) return await m.reply(lang.NOT_ADMIN);
 	await client.groupSettingUpdate(m.jid, 'announcement');
 	return await m.sendMsg(m.jid, lang.MUTED);
@@ -282,9 +264,6 @@ Sparky({
 	m
 }) => {
 	if (!m.isGroup) return await m.reply(lang.NOT_GROUP);
-	if (!m.sudo && !await m.isAdmin(m.sender)) {
-		return await m.reply(lang.NOT_GROUP_ADMIN);
-	}
 	if (!m.botIsAdmin) return await m.reply(lang.NOT_ADMIN);
 	await client.groupSettingUpdate(m.jid, 'not_announcement');
 	return await m.sendMsg(m.jid, lang.UNMUTED);
@@ -301,9 +280,6 @@ Sparky({
 	m
 }) => {
 	if (!m.isGroup) return await m.reply(lang.NOT_GROUP);
-	if (!m.sudo && !await m.isAdmin(m.sender)) {
-		return await m.reply(lang.NOT_GROUP_ADMIN);
-	}
 	if (!m.botIsAdmin) return await m.reply(lang.NOT_ADMIN);
 	await client.groupSettingUpdate(m.jid, 'locked');
 	return await m.sendMsg(m.jid, lang.GLOCKED);
@@ -320,9 +296,6 @@ Sparky({
 	m
 }) => {
 	if (!m.isGroup) return await m.reply(lang.NOT_GROUP);
-	if (!m.sudo && !await m.isAdmin(m.sender)) {
-		return await m.reply(lang.NOT_GROUP_ADMIN);
-	}
 	if (!m.botIsAdmin) return await m.reply(lang.NOT_ADMIN);
 	await client.groupSettingUpdate(m.jid, 'unlocked');
 	return await m.sendMsg(m.jid, lang.GUNLOCKED);
@@ -339,9 +312,6 @@ Sparky({
 	m
 }) => {
 	if (!m.isGroup) return await m.reply(lang.NOT_GROUP);
-	if (!m.sudo && !await m.isAdmin(m.sender)) {
-		return await m.reply(lang.NOT_GROUP_ADMIN);
-	}
 	if (!m.botIsAdmin) return await m.reply(lang.NOT_ADMIN);
 	return await m.reply(lang.INVITE.replace("{}", `https://chat.whatsapp.com/${await client.groupInviteCode(m.jid)}`));
 });
@@ -357,9 +327,6 @@ Sparky({
 	m
 }) => {
 	if (!m.isGroup) return await m.reply(lang.NOT_GROUP);
-	if (!m.sudo && !await m.isAdmin(m.sender)) {
-		return await m.reply(lang.NOT_GROUP_ADMIN);
-	}
 	if (!m.botIsAdmin) return await m.reply(lang.NOT_ADMIN);
 	await client.groupRevokeInvite(m.jid)
 	return await m.reply(lang.REVOKED);
@@ -377,9 +344,6 @@ Sparky({
 	args
 }) => {
 	if (!m.isGroup) return await m.reply(lang.NOT_GROUP);
-	if (!m.sudo && !await m.isAdmin(m.sender)) {
-		return await m.reply(lang.NOT_GROUP_ADMIN);
-	}
 	if(!args) return await m.reply(lang.GNAME_ALERT);
 	if (!m.botIsAdmin) return await m.reply(lang.NOT_ADMIN);
 	await client.groupUpdateSubject(m.jid, args)
@@ -398,9 +362,6 @@ Sparky({
 	args
 }) => {
 	if (!m.isGroup) return await m.reply(lang.NOT_GROUP);
-	if (!m.sudo && !await m.isAdmin(m.sender)) {
-		return await m.reply(lang.NOT_GROUP_ADMIN);
-	}
 	if(!args) return await m.reply(lang.GDESC_ALERT);
 	if (!m.botIsAdmin) return await m.reply(lang.NOT_ADMIN);
 	await client.groupUpdateDescription(m.jid, args)
@@ -419,9 +380,6 @@ Sparky({
 	args
 }) => {
 	if (!m.isGroup) return await m.reply(lang.NOT_GROUP);
-	if (!m.sudo && !await m.isAdmin(m.sender)) {
-		return await m.reply(lang.NOT_GROUP_ADMIN);
-	}
 	if (!m.botIsAdmin) return await m.reply(lang.NOT_ADMIN);
 	const allJoinRequests = await client.groupRequestParticipantsList(m.jid);
 	if(allJoinRequests.length === 0) {
@@ -486,9 +444,6 @@ Sparky({
 	m
 }) => {
 	if (!m.isGroup) return await m.reply(lang.NOT_GROUP);
-	if (!m.sudo && !await m.isAdmin(m.sender)) {
-		return await m.reply(lang.NOT_GROUP_ADMIN);
-	}
 	if (!m.botIsAdmin) return await m.reply(lang.NOT_ADMIN);
 	await client.removeProfilePicture(m.jid);
 	return await m.sendMsg(m.jid, lang.REMOVEGPP_SUCCESS);
@@ -507,9 +462,6 @@ Sparky({
 }) => {
     args = args || m.quoted;
 	if (!m.isGroup) return await m.reply(lang.NOT_GROUP);
-	if (!m.sudo && !await m.isAdmin(m.sender)) {
-		return await m.reply(lang.NOT_GROUP_ADMIN);
-	}
 	if(!args) return await m.reply(lang.GPP_ALERT);
 	if (!m.botIsAdmin) return await m.reply(lang.NOT_ADMIN);
 	if(m.quoted && !m.quoted.message.imageMessage) return await m.reply(lang.GPP_NOTIMAGE);
