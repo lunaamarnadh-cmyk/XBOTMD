@@ -76,7 +76,7 @@ Sparky({
 			quoted: m
 		});
 		const end = new Date().getTime();
-		return await m.sendMsg(m.jid, `${config.PING} : ${end - start} ms`, {
+		return await m.sendMsg(m.jid, `⚡ *RFK BOT* Speed: *${end - start} ms*`, {
 			edit: pong.key
 		});
 	});
